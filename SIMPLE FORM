@@ -1,0 +1,84 @@
+import React from "react";
+import { View, Text, StyleSheet, TextInput, Pressable } from "react-native"; 
+
+import { SafeAreaView } from "react-native-safe-area-context";
+
+export function Login() {
+
+  const [username, setUsername] = React.useState('');
+  const [password, setPassword] = React.useState('');
+  const [email, setEmail] = React.useState('');
+  const [details, setDetails] = React.useState({});
+
+  const resetForm = () => {
+    setUsername('');
+    setPassword('');
+    setEmail('');
+    setDetails({});
+  }
+
+  return (
+    <SafeAreaView style={styles.container}>
+      
+      <Text style={{fontSize: 30, fontWeight: 'bold', fontFamily: 'Arial'}}> Register Here </Text>
+
+      <TextInput 
+      placeholder="Enter your username" 
+      style={styles.textInput}
+      onChangeText={text => setUsername(text)}
+      value={username}
+      />
+
+      <TextInput 
+      placeholder="Enter your password" 
+      secureTextEntry={true}
+      style={styles.textInput}
+      onChangeText={text => setPassword(text)}
+      value={password}
+      />
+
+      <TextInput 
+      placeholder="Enter your email" 
+      style={styles.textInput}
+      onChangeText={text => setEmail(text)}
+      value={email}
+      />
+
+      <Pressable style={{backgroundColor: 'salmon', padding: 10, borderRadius: 5, marginTop: 20}} onPress={() => setDetails(true)}>
+        <Text style={{color: 'black', fontSize: 18}}> Get Details </Text>
+      </Pressable> 
+      <Pressable style={{backgroundColor: 'blue', padding: 10, borderRadius: 5, marginTop: 20}} onPress={resetForm}>
+        <Text style={{color: 'white', fontSize: 18}}> Clear Details </Text>
+      </Pressable>  
+      <View>
+        {
+          details ?
+          <View> 
+            <Text style={{fontSize: 18}} > Username: {username} </Text>
+            <Text style={{fontSize: 18}} > Password: {password} </Text>
+            <Text style={{fontSize: 18}} > Email: {email} </Text> 
+          </View>
+          :null
+        }
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex:1,
+        paddingTop: 50,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    textInput: {
+        fontSize: 18,
+        borderWidth: 1,
+        borderColor: 'blue',
+        borderRadius: 5,
+        padding: 10,
+        marginTop: 20,
+        width: '80%',
+    }
+});
